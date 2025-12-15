@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Coffee {
+  id          Int      @id @default(autoincrement())
+  name        String
+  origin      String
+  roastLevel  String   // 'Light' | 'Medium' | 'Medium-Dark' | 'Dark'
+  flavor      String   // JSON array stored as string
+  description String
+  price       Float
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("coffees")
+}
+
+model Question {
+  id            Int      @id @default(autoincrement())
+  preferenceKey String   @unique
+  questionText  String
+  description   String
+  order         Int
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("questions")
+  @@index([order])
+  @@index([isActive])
+}
